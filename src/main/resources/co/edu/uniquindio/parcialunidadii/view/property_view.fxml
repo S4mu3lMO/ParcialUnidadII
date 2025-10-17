@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="co.edu.uniquindio.parcialunidadii.controller.PropertyController"
+            prefWidth="700" prefHeight="450">
+
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Gestión de Inmuebles" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <GridPane hgap="10" vgap="10">
+
+                <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="comboType" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Ciudad:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtCity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Habitaciones:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtRooms" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Pisos:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <TextField fx:id="txtFloors" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                <Label text="Precio:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <TextField fx:id="txtPrice" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                <!-- Decoradores -->
+                <CheckBox fx:id="chkFurnished" text="Amoblado" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                <CheckBox fx:id="chkPool" text="Piscina" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+                <Button text="Agregar" onAction="#onAddProperty" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                <Button text="Eliminar" onAction="#onDeleteProperty" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+            </GridPane>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tableProperties" prefHeight="300">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <columns>
+                <TableColumn fx:id="colType" text="Tipo" prefWidth="120"/>
+                <TableColumn fx:id="colCity" text="Ciudad" prefWidth="120"/>
+                <TableColumn fx:id="colRooms" text="Habitaciones" prefWidth="120"/>
+                <TableColumn fx:id="colFloors" text="Pisos" prefWidth="120"/>
+                <TableColumn fx:id="colPrice" text="Precio" prefWidth="120"/>
+            </columns>
+        </TableView>
+    </center>
+
+</BorderPane>
